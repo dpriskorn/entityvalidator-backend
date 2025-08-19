@@ -1,7 +1,13 @@
 import logging
+from contextlib import asynccontextmanager
 from typing import Any
 
+import redis.asyncio as redis
 from fastapi import APIRouter, FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi_cache import FastAPICache
+from fastapi_cache.backends.redis import RedisBackend
+from fastapi_cache.decorator import cache
 from starlette.responses import RedirectResponse
 
 import config
@@ -18,10 +24,38 @@ from entityvalidator.exceptions import (
     WikibasePropertiesDownloadError,
 )
 
-app = FastAPI()
 logging.basicConfig(level=config.loglevel)
 logger = logging.getLogger(__name__)
-router = APIRouter()
+
+
+# noinspection PyShadowingNames,PyUnusedLocal
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Connect to the Wikimedia Cloud Redis instance
+    redis_ = redis.from_url(
+        "redis://redis.svc.tools.eqiad1.wikimedia.cloud:6379",
+        encoding="utf8",
+        decode_responses=True,
+    )
+
+    # Initialize FastAPICache with Redis backend
+    FastAPICache.init(
+        RedisBackend(redis_),
+        prefix="entityvalidator-cache",  # namespace prefix for safety
+    )
+
+    yield
+
+
+app = FastAPI(title="entityvalidator-backend", lifespan=lifespan)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # or list of allowed origins
+    allow_credentials=False,
+    allow_methods=["GET"],
+    allow_headers=["*"],
+)
+router = APIRouter(prefix="/api/v1")
 
 
 @app.get("/", include_in_schema=False)
@@ -29,6 +63,8 @@ def root_redirect():
     return RedirectResponse(url="/docs")
 
 
+# Cache responses for 2 minutes
+@cache(expire=120)
 @router.get("/validate")
 def validate_entities(
     # mandatory
@@ -106,4 +142,4 @@ def validate_entities(
         ) from e
 
 
-app.include_router(router, prefix="/v1")
+app.include_router(router)
