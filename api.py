@@ -113,25 +113,25 @@ def validate_entities(
     """
     # Split by comma and strip whitespace
     entity_list = [e.strip() for e in entity_ids.split(",") if e.strip()]
+    unique_entity_list = list(set(entity_list))
 
     # Validate at least 1 entity
-    if not entity_list:
+    if not unique_entity_list:
         raise HTTPException(
             status_code=400, detail="At least one entity ID must be provided."
         )
-
     # Optional: validate max length
-    if len(entity_list) > 100:
+    if len(unique_entity_list) > 100:
         raise HTTPException(status_code=400, detail="Maximum 100 entity IDs allowed.")
+
+    logger.debug(f"Got {len(unique_entity_list)} entity IDs")
     try:
         entity_validator = EntityValidator(
-            entity_ids=entity_list,
+            entity_ids=unique_entity_list,
             eid=eid,
         )
-        entity_validator.__download_and_validate__()
-
         return {
-            "results": entity_validator.get_results,
+            "results": entity_validator.download_and_validate_and_get_results,
         }
 
     except (EntityIdError, EidError) as e:
