@@ -1,6 +1,7 @@
 import asyncio
 import logging
 import re
+import time
 from re import Pattern
 from typing import Any
 
@@ -8,7 +9,6 @@ import aiohttp
 import requests
 from aiohttp import ClientSession
 from pydantic import BaseModel, Field
-from rich.console import Console
 
 import config
 from entityvalidator.exceptions import (
@@ -49,21 +49,34 @@ class EntityValidator(BaseModel):
 
     def __download_and_validate__(self) -> None:
         self.__check_inputs__()  # Check if inputs are valid
+
+        download_time = self.__download_entities__()
+        print(f"Downloaded {len(self.entities)} entities in {download_time:.2f}s")
+
+        if self.entities:
+            validation_time = self.__validate_entities__()
+            print(f"Validation finished in {validation_time:.2f}s")
+        else:
+            print("No entities to validate")
+
+    def __download_entities__(self) -> float:
+        """Download schema + entities, return elapsed time in seconds."""
+        start = time.time()
         self.__download_schema__()
         if not self.entity_schema_data:
             raise NoEntitySchemaDataError("Got no entity schema data from Wikidata")
-        with console.status("Downloading entity json"):
-            asyncio.run(
-                self.__download_json__()
-            )  # safely run async without nest_asyncio
-        print(f"Downloaded {len(self.entities)} entities")
-        if self.entities:
-            with console.status("Validating entities"):
-                for entity in self.entities:
-                    entity.check_and_validate()
-            print("Validation finished")
-        else:
-            print("No entities to validate")
+
+        logger.debug("Downloading entity json")
+        asyncio.run(self.__download_json__())  # safely run async without nest_asyncio
+        return time.time() - start
+
+    def __validate_entities__(self) -> float:
+        """Validate all downloaded entities, return elapsed time in seconds."""
+        logger.debug("Validating entities")
+        start = time.time()
+        for entity in self.entities:
+            entity.check_and_validate()
+        return time.time() - start
 
     async def __download_json__(self) -> None:
         """Get all the JSON data we need asynchronously"""
@@ -118,6 +131,6 @@ class EntityValidator(BaseModel):
         self.entity_schema_data: dict = response.json()
 
     @property
-    def get_results(self) -> list[dict[str, Any]]:
+    def download_and_validate_and_get_results(self) -> list[dict[str, Any]]:
         self.__download_and_validate__()
         return [e.to_dict() for e in self.entities]
