@@ -20,8 +20,6 @@ from entityvalidator.exceptions import (
 )
 from entityvalidator.models.entity import Entity
 
-console = Console()
-logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger(__name__)
 
 
