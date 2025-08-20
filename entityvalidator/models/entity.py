@@ -1,3 +1,4 @@
+import logging
 import re
 from re import Pattern
 from typing import Any
@@ -8,6 +9,8 @@ from entityvalidator.exceptions import EntityIdError
 from entityvalidator.models.compareshape import CompareShape
 from entityvalidator.models.result import Result
 from entityvalidator.models.shape import Shape
+
+logger = logging.getLogger(__name__)
 
 
 class Entity(BaseModel):
@@ -29,6 +32,7 @@ class Entity(BaseModel):
             )
 
     def __validate__(self):
+        logger.debug("__validate__: running")
         shape: Shape = Shape(
             # entity_schema_id=self.eid,
             entity_schema_data=self.entity_schema_data,
@@ -47,9 +51,12 @@ class Entity(BaseModel):
         }
 
     def __parse_result__(self) -> None:
+        logger.debug("__parse_result__: running")
         if self.compare_shape_result:
             self.result = Result(**self.compare_shape_result)
             self.result.analyze()
+        else:
+            print("No compare shape result")
 
     def check_and_validate(self) -> None:
         """This method checks if we got the 3 parameters we need and
