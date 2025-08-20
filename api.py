@@ -87,6 +87,26 @@ def validate_entities(
         dict: A dictionary containing the validation results:
             - results (list): Details of the validation.
 
+    Example:
+        {
+          "results": [
+            {
+              "is_valid": true,
+              "is_empty": false,
+              "missing_properties": [],
+              "required_properties": [],
+              "incorrect_statements": [],
+              "missing_statements": [],
+              "properties_with_too_many_statements": [],
+              "required_properties_that_are_missing": [],
+              "optional_properties_that_are_missing": [],
+              "properties_without_enough_correct_statements": [],
+              "statements_with_property_that_is_not_allowed": [],
+              "entity": "Q115097027"
+            }
+          ]
+        }
+
     Raises:
         HTTPException: Raised in case of validation failure, missing data, API errors,
                        or unexpected exceptions.
