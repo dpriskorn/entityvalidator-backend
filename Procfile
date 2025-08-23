@@ -1,1 +1,1 @@
-web: python -m scripts.patch-pyshexc && uvicorn api:app --host 0.0.0.0 --port $PORT
+web: ./scripts/patch-pyshexc.py && uvicorn api:app --host 0.0.0.0 --port $PORT
