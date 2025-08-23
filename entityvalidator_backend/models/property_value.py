@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 
-from entityvalidator.enums import Necessity, PropertyResponse
+from entityvalidator_backend.enums import Necessity, PropertyResponse
 
 
 class PropertyValue(BaseModel):

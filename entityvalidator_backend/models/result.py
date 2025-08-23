@@ -3,9 +3,9 @@ from typing import Any
 
 from pydantic import BaseModel
 
-from entityvalidator.enums import Necessity, PropertyResponse, StatementResponse
-from entityvalidator.models.property_value import PropertyValue
-from entityvalidator.models.statement_value import StatementValue
+from entityvalidator_backend.enums import Necessity, PropertyResponse, StatementResponse
+from entityvalidator_backend.models.property_value import PropertyValue
+from entityvalidator_backend.models.statement_value import StatementValue
 
 logger = logging.getLogger(__name__)
 

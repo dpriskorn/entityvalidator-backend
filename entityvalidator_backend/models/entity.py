@@ -6,10 +6,10 @@ from typing import Any
 from pydantic import BaseModel
 
 import config
-from entityvalidator.exceptions import EntityIdError
-from entityvalidator.models.my_compare_jsonld import MyCompareJSONLD
-from entityvalidator.models.my_shape import MyShape
-from entityvalidator.models.result import Result
+from entityvalidator_backend.exceptions import EntityIdError
+from entityvalidator_backend.models.my_compare_jsonld import MyCompareJSONLD
+from entityvalidator_backend.models.my_shape import MyShape
+from entityvalidator_backend.models.result import Result
 
 logger = logging.getLogger(__name__)
 

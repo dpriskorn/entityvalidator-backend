@@ -11,17 +11,11 @@ from fastapi_cache.decorator import cache
 from starlette.responses import RedirectResponse
 
 import config
-from entityvalidator import (
-    ApiError,
-    EidError,
-    EntityIdError,
-    EntityValidator,
-    WikibaseEntitySchemaDownloadError,
-)
-from entityvalidator.exceptions import (
+from entityvalidator_backend import EntityValidator
+from entityvalidator_backend.exceptions import (
     MissingInformationError,
     NoEntitySchemaDataError,
-    WikibasePropertiesDownloadError,
+    WikibasePropertiesDownloadError, EntityIdError, EidError, ApiError, WikibaseEntitySchemaDownloadError,
 )
 
 logging.basicConfig(level=config.loglevel)

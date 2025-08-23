@@ -2,9 +2,8 @@ import asyncio
 import time
 from unittest import TestCase
 
-from entityvalidator import EntityValidator, WikibaseEntitySchemaDownloadError
-
-# from rich.console import Console
+from entityvalidator_backend import EntityValidator
+from entityvalidator_backend.exceptions import WikibaseEntitySchemaDownloadError
 
 
 class TestEntityValidator(TestCase):

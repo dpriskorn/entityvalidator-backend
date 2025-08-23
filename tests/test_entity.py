@@ -1,6 +1,6 @@
 from unittest import TestCase
 
-from entityvalidator import Entity, EntityIdError
+from entityvalidator_backend import Entity, EntityIdError
 
 
 class TestEntity(TestCase):

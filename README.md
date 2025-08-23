@@ -50,7 +50,7 @@ pprint(e.get_result)
 ```
 
 ## Validation
-The is_valid method on the Result object mimics all red warnings displayed by https://www.wikidata.org/wiki/User:Teester/entityvalidator.js 
+The is_valid method on the Result object mimics all red warnings displayed by https://www.wikidata.org/wiki/User:Teester/entityvalidator_backend.js 
 
 It currently checks these five conditions that all have to be false for the item to be valid:
 1.  properties with too many statements found

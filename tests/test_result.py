@@ -1,7 +1,7 @@
 # from typing import Any
 # from unittest import TestCase
 #
-# from entityvalidator.models.result import Result
+# from entityvalidator_backend.models.result import Result
 #
 # hiking_path_with_1_missing_required_property: dict[Any, Any] = {
 #     "error": "",

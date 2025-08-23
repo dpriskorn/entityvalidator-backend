@@ -11,14 +11,14 @@ from aiohttp import ClientSession
 from pydantic import BaseModel, Field
 
 import config
-from entityvalidator.exceptions import (
+from entityvalidator_backend.exceptions import (
     ApiError,
     EidError,
     EntityIdError,
     NoEntitySchemaDataError,
     WikibaseEntitySchemaDownloadError,
 )
-from entityvalidator.models.entity import Entity
+from entityvalidator_backend.models.entity import Entity
 
 logger = logging.getLogger(__name__)
 

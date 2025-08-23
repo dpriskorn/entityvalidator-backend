@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 
-from entityvalidator.enums import Necessity
+from entityvalidator_backend.enums import Necessity
 
 
 class StatementValue(BaseModel):
