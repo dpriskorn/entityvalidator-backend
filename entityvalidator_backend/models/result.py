@@ -71,7 +71,7 @@ class Result(BaseModel):
     def analyze(self) -> None:
         if not self.analyzed:
             # self.__find_missing_properties__()
-            self.__find_required_properties__()
+            # self.__find_required_properties__()
             self.__find_incorrect_statements__()
             self.__find_properties_with_too_many_statements__()
             self.__find_properties_with_not_enough_correct_statements__()
@@ -98,11 +98,11 @@ class Result(BaseModel):
                 # Ignore responses we cannot predict
                 logger.warning(f"Ignoring statement response: {value.response}")
 
-    def __find_required_properties__(self) -> None:
-        for property_ in self.properties:
-            value: PropertyValue = self.properties[property_]
-            if value.necessity == Necessity.REQUIRED:
-                self.required_properties.add(property_)
+    # def __find_required_properties__(self) -> None:
+    #     for property_ in self.properties:
+    #         value: PropertyValue = self.properties[property_]
+    #         if value.necessity == Necessity.REQUIRED:
+    #             self.required_properties.add(property_)
 
     # def __find_missing_properties__(self):
     #     for property_ in self.properties:
@@ -147,7 +147,7 @@ class Result(BaseModel):
             "is_valid": self.is_valid,
             "is_empty": self.is_empty,
             # "missing_properties": list(self.missing_properties),
-            "required_properties": list(self.required_properties),
+            # "required_properties": list(self.required_properties),
             "incorrect_statements": list(self.incorrect_statements),
             "missing_statements": list(self.missing_statements),
             "properties_with_too_many_statements": list(
