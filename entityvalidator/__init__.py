@@ -121,7 +121,7 @@ class EntityValidator(BaseModel):
         """
         Downloads the schema from wikidata
         """
-        url: str = f"https://www.wikidata.org/wiki/EntitySchema:{self.eid}?action=raw"
+        url: str = f"{self.wikibase_url}/wiki/EntitySchema:{self.eid}?action=raw"
         headers = {"User-Agent": config.user_agent}
         response = requests.get(url, headers=headers)
         if response.status_code == 404:
@@ -129,6 +129,6 @@ class EntityValidator(BaseModel):
         self.entity_schema_data: dict = response.json()
 
     @property
-    def download_and_validate_and_get_results(self) -> list[dict[str, Any]]:
+    async def download_and_validate_and_get_results(self) -> list[dict[str, Any]]:
         self.__download_and_validate__()
         return [e.to_dict() for e in self.entities]

@@ -66,7 +66,7 @@ def root_redirect():
 # Cache responses for 2 minutes
 @cache(expire=120)
 @router.get("/validate")
-def validate_entities(
+async def validate_entities(
     # mandatory
     eid: str = Query(..., description="EntitySchema ID, ex. E100"),
     entity_ids: str = Query(
@@ -93,13 +93,11 @@ def validate_entities(
             {
               "is_valid": true,
               "is_empty": false,
-              "missing_properties": [],
               "required_properties": [],
               "incorrect_statements": [],
               "missing_statements": [],
               "properties_with_too_many_statements": [],
               "required_properties_that_are_missing": [],
-              "optional_properties_that_are_missing": [],
               "properties_without_enough_correct_statements": [],
               "statements_with_property_that_is_not_allowed": [],
               "entity": "Q115097027"
@@ -131,7 +129,7 @@ def validate_entities(
             eid=eid,
         )
         return {
-            "results": entity_validator.download_and_validate_and_get_results,
+            "results": await entity_validator.download_and_validate_and_get_results,
         }
 
     except (EntityIdError, EidError) as e:

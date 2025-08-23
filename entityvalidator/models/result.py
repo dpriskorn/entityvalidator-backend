@@ -71,13 +71,13 @@ class Result(BaseModel):
 
     def analyze(self) -> None:
         if not self.analyzed:
-            self.__find_missing_properties__()
+            # self.__find_missing_properties__()
             self.__find_required_properties__()
             self.__find_incorrect_statements__()
             self.__find_properties_with_too_many_statements__()
             self.__find_properties_with_not_enough_correct_statements__()
             self.__find_required_properties_that_are_missing__()
-            self.__find_optional_properties_that_are_missing__()
+            # self.__find_optional_properties_that_are_missing__()
             self.__find_properties_that_are_not_allowed__()
             self.__find_statements_with_property_that_is_not_allowed__()
             self.analyzed = True
@@ -105,11 +105,11 @@ class Result(BaseModel):
             if value.necessity == Necessity.REQUIRED:
                 self.required_properties.add(property_)
 
-    def __find_missing_properties__(self):
-        for property_ in self.properties:
-            value: PropertyValue = self.properties[property_]
-            if value.response == PropertyResponse.MISSING:
-                self.missing_properties.add(property_)
+    # def __find_missing_properties__(self):
+    #     for property_ in self.properties:
+    #         value: PropertyValue = self.properties[property_]
+    #         if value.response == PropertyResponse.MISSING:
+    #             self.missing_properties.add(property_)
 
     def __find_required_properties_that_are_missing__(self) -> None:
         a = set(self.missing_properties)
@@ -118,11 +118,11 @@ class Result(BaseModel):
         # if all required properties are present
         self.required_properties_that_are_missing = a.intersection(b)
 
-    def __find_optional_properties_that_are_missing__(self):
-        """We calculate using set difference"""
-        a = set(self.missing_properties)
-        b = set(self.required_properties)
-        self.optional_properties_that_are_missing = a.difference(b)
+    # def __find_optional_properties_that_are_missing__(self):
+    #     """We calculate using set difference"""
+    #     a = set(self.missing_properties)
+    #     b = set(self.required_properties)
+    #     self.optional_properties_that_are_missing = a.difference(b)
 
     def __find_properties_with_not_enough_correct_statements__(self) -> None:
         for property_ in self.properties:
@@ -208,7 +208,7 @@ class Result(BaseModel):
             # "mediawiki_api_url": self.mediawiki_api_url,
             "is_valid": self.is_valid,
             "is_empty": self.is_empty,
-            "missing_properties": list(self.missing_properties),
+            # "missing_properties": list(self.missing_properties),
             "required_properties": list(self.required_properties),
             "incorrect_statements": list(self.incorrect_statements),
             "missing_statements": list(self.missing_statements),
@@ -218,9 +218,9 @@ class Result(BaseModel):
             "required_properties_that_are_missing": list(
                 self.required_properties_that_are_missing
             ),
-            "optional_properties_that_are_missing": list(
-                self.optional_properties_that_are_missing
-            ),
+            # "optional_properties_that_are_missing": list(
+            #     self.optional_properties_that_are_missing
+            # ),
             "properties_without_enough_correct_statements": list(
                 self.properties_without_enough_correct_statements
             ),

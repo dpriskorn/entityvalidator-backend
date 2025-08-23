@@ -5,15 +5,18 @@ from typing import Any
 
 from pydantic import BaseModel
 
+import config
 from entityvalidator.exceptions import EntityIdError
-from entityvalidator.models.compareshape import CompareShape
+from entityvalidator.models.my_compare_jsonld import MyCompareJSONLD
+from entityvalidator.models.my_shape import MyShape
 from entityvalidator.models.result import Result
-from entityvalidator.models.shape import Shape
 
 logger = logging.getLogger(__name__)
 
 
 class Entity(BaseModel):
+    """Orchestrate downloading and validation"""
+
     entity_id: str
     entity_id_regex: Pattern = re.compile(r"[QL]\d+")
     entity_data: dict[str, Any]
@@ -23,7 +26,7 @@ class Entity(BaseModel):
     compare_shape_result: dict[str, Any] = {}
     wikibase_url: str = "http://www.wikidata.org"
     mediawiki_api_url: str = "https://www.wikidata.org/w/api.php"
-    user_agent: str = "entityshape (https://github.com/dpriskorn/entityshape)"
+    user_agent: str = config.user_agent
 
     def __check_inputs__(self):
         if not re.match(self.entity_id_regex, self.entity_id):
@@ -33,17 +36,24 @@ class Entity(BaseModel):
 
     def __validate__(self):
         logger.debug("__validate__: running")
-        shape: Shape = Shape(
-            # entity_schema_id=self.eid,
+
+        # start_shape = time.time()
+        shape: MyShape = MyShape(
+            schema=self.eid,
             entity_schema_data=self.entity_schema_data,
         )
-        comparison: CompareShape = CompareShape(
-            shape=shape.get_schema_shape(),
+        # shape_time = time.time() - start_shape
+        # print(f"MyShape creation took {shape_time:.2f} seconds")
+
+        # start_compare = time.time()
+        comparison: MyCompareJSONLD = MyCompareJSONLD(
+            shape=shape.get_json_ld(),
             entity=self.entity_id,
             entity_data=self.entity_data,
-            wikibase_url=self.wikibase_url,
-            mediawiki_api_url=self.mediawiki_api_url,
         )
+        # compare_time = time.time() - start_compare
+        # print(f"MyCompareJSONLD creation took {compare_time:.2f} seconds")
+
         self.compare_shape_result = {
             "general": comparison.get_general(),
             "properties": comparison.get_properties(),
@@ -64,13 +74,6 @@ class Entity(BaseModel):
         self.__check_inputs__()
         self.__validate__()
         self.__parse_result__()
-
-    # def __get_entity_data__(self):
-    #     """Only used for testing"""
-    #     url = f"{self.wikibase_url}/wiki/Special:EntityData/{self.entity_id}.json"
-    #     headers = {"User-Agent": config.user_agent}
-    #     response = requests.get(url, headers=headers)
-    #     self.entity_data = response.json()
 
     def to_dict(self) -> dict[Any, Any]:
         json_ = self.result.to_dict()
