@@ -89,8 +89,6 @@ class EntityValidator(BaseModel):
             # Gather and wait for all tasks to complete
             await asyncio.gather(*tasks)
             # self.json_responses = await asyncio.gather(*tasks)
-            # Handle results as needed
-            # We don't handle the results for now.
 
     async def _get_entity_json(self, entity_id: str, session: ClientSession) -> None:
         """
