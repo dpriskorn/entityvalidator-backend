@@ -86,6 +86,7 @@ async def validate_entities(
             - results (list): Details of the validation.
 
     Example:
+        $ curl "https://entityvalidator-backend.toolforge.org/api/v1/validate?eid=E375&entity_ids=Q115097027"
         {
           "results": [
             {
