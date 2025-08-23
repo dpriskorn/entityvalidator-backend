@@ -11,7 +11,7 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Python Modules"
 ]
 packages = [
-    { include = "entityvalidator-backend" },
+    { include = "entityvalidator_backend" },
 ]
 
 [tool.poetry.dependencies]
