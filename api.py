@@ -91,7 +91,6 @@ async def validate_entities(
             {
               "is_valid": true,
               "is_empty": false,
-              "required_properties": [],
               "incorrect_statements": [],
               "missing_statements": [],
               "properties_with_too_many_statements": [],
@@ -127,7 +126,7 @@ async def validate_entities(
             eid=eid,
         )
         return {
-            "results": await entity_validator.download_and_validate_and_get_results,
+            "results": await entity_validator.download_and_validate_and_get_results(),
         }
 
     except (EntityIdError, EidError) as e:

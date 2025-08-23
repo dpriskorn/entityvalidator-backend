@@ -45,10 +45,10 @@ class EntityValidator(BaseModel):
         # if not re.match(self.entity_id_regex, self.entity_id):
         #     raise QidError("QID has to be Q followed by only numbers like this: Q100")
 
-    def __download_and_validate__(self) -> None:
+    async def __download_and_validate__(self) -> None:
         self.__check_inputs__()  # Check if inputs are valid
 
-        download_time = self.__download_entities__()
+        download_time = await self.__download_entities__()
         print(f"Downloaded {len(self.entities)} entities in {download_time:.2f}s")
 
         if self.entities:
@@ -57,7 +57,7 @@ class EntityValidator(BaseModel):
         else:
             print("No entities to validate")
 
-    def __download_entities__(self) -> float:
+    async def __download_entities__(self) -> float:
         """Download schema + entities, return elapsed time in seconds."""
         start = time.time()
         self.__download_schema__()
@@ -65,7 +65,7 @@ class EntityValidator(BaseModel):
             raise NoEntitySchemaDataError("Got no entity schema data from Wikidata")
 
         logger.debug("Downloading entity json")
-        asyncio.run(self.__download_json__())  # safely run async without nest_asyncio
+        await self.__download_json__()
         return time.time() - start
 
     def __validate_entities__(self) -> float:
@@ -128,7 +128,6 @@ class EntityValidator(BaseModel):
             raise WikibaseEntitySchemaDownloadError()
         self.entity_schema_data: dict = response.json()
 
-    @property
     async def download_and_validate_and_get_results(self) -> list[dict[str, Any]]:
-        self.__download_and_validate__()
+        await self.__download_and_validate__()
         return [e.to_dict() for e in self.entities]
