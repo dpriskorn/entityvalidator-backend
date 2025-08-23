@@ -13,9 +13,13 @@ from starlette.responses import RedirectResponse
 import config
 from entityvalidator_backend import EntityValidator
 from entityvalidator_backend.exceptions import (
+    ApiError,
+    EidError,
+    EntityIdError,
     MissingInformationError,
     NoEntitySchemaDataError,
-    WikibasePropertiesDownloadError, EntityIdError, EidError, ApiError, WikibaseEntitySchemaDownloadError,
+    WikibaseEntitySchemaDownloadError,
+    WikibasePropertiesDownloadError,
 )
 
 logging.basicConfig(level=config.loglevel)
