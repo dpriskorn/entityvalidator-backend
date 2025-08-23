@@ -95,7 +95,7 @@ class EntityValidator(BaseModel):
         """
         logger.debug("_get_entity_json: running")
         url = f"{self.wikibase_url}/wiki/Special:EntityData/{entity_id}.json"
-        headers = {"User-Agent": config.user_agent}
+        headers = {"User-Agent": self.user_agent}
 
         async with session.get(url, headers=headers) as response:
             if response.status == 200:
@@ -119,7 +119,7 @@ class EntityValidator(BaseModel):
         Downloads the schema from wikidata
         """
         url: str = f"{self.wikibase_url}/wiki/EntitySchema:{self.eid}?action=raw"
-        headers = {"User-Agent": config.user_agent}
+        headers = {"User-Agent": self.user_agent}
         response = requests.get(url, headers=headers)
         if response.status_code == 404:
             raise WikibaseEntitySchemaDownloadError()
