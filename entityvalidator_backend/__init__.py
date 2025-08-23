@@ -34,7 +34,6 @@ class EntityValidator(BaseModel):
     )  # entityshape
     eid_regex: Pattern = re.compile(r"E\d+")
     wikibase_url: str = "http://www.wikidata.org"
-    mediawiki_api_url: str = "https://www.wikidata.org/w/api.php"
     user_agent: str = config.user_agent
     entities: list[Entity] = []
     entity_schema_data: dict[str, Any] = {}
