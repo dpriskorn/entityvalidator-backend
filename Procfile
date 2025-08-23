@@ -1,1 +1,1 @@
-web: poetry run patch-pyshexc && uvicorn api:app --host 0.0.0.0 --port $PORT
+web: python -m scripts.patch-pyshexc && uvicorn api:app --host 0.0.0.0 --port $PORT
