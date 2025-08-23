@@ -39,7 +39,7 @@ async def lifespan(app: FastAPI):
     # Initialize FastAPICache with Redis backend
     FastAPICache.init(
         RedisBackend(redis_),
-        prefix="entityvalidator-cache",  # namespace prefix for safety
+        prefix="entityvalidator-backend-cache",  # namespace prefix for safety
     )
 
     yield
@@ -70,20 +70,23 @@ async def validate_entities(
     entity_ids: str = Query(
         ..., description="Comma-separated list of entity IDs, e.g. Q42,Q43"
     ),
-    # We only support Wikidata for now
-    # wikibase_url: str = Query(default="http://www.wikidata.org"),
-    # mediawiki_api_url: str = Query(default="https://www.wikidata.org/w/api.php")
+    wikibase_url: str = Query(default="http://www.wikidata.org")
 ) -> dict[str, Any]:
     """
-    Validate a list of entity IDs against a specific Wikibase entity schema.
+    Validate a list of entity IDs against a specific Wikibase EntitySchema.
+
+    This endpoint is cached for 2 minutes to reduce repeated validation calls.
 
     Args:
         eid (str): The EntitySchema ID to validate against (e.g., "E100").
-        entity_ids (str): A comma-separated list of entity IDs to validate (max 100 IDs).
+        entity_ids (str): A comma-separated list of entity IDs to validate
+            (maximum of 100 IDs, e.g., "Q42,Q43").
+        wikibase_url (str, optional): The base URL of the Wikibase instance.
+            Defaults to "http://www.wikidata.org".
 
     Returns:
-        dict: A dictionary containing the validation results:
-            - results (list): Details of the validation.
+        dict[str, Any]: A dictionary containing validation results for each entity ID,
+        including whether the entity conforms to the schema and any errors found.
 
     Example:
         $ curl "https://entityvalidator-backend.toolforge.org/api/v1/validate?eid=E375&entity_ids=Q115097027"
@@ -125,6 +128,7 @@ async def validate_entities(
         entity_validator = EntityValidator(
             entity_ids=unique_entity_list,
             eid=eid,
+            wikibase_url=wikibase_url
         )
         return {
             "results": await entity_validator.download_and_validate_and_get_results(),
