@@ -2,7 +2,6 @@ import logging
 from typing import Any
 
 from pydantic import BaseModel
-from wikibaseintegrator import WikibaseIntegrator  # type: ignore
 
 from entityvalidator.enums import Necessity, PropertyResponse, StatementResponse
 from entityvalidator.models.property_value import PropertyValue
@@ -142,70 +141,9 @@ class Result(BaseModel):
             if value.necessity == Necessity.ABSENT:
                 self.statements_with_property_that_is_not_allowed.add(value.property)
 
-    # def get_properties_as_a_string_with_labels_and_pid(
-    #     self, wbi: WikibaseIntegrator, string_properties: Set[str]
-    # ) -> str:
-    #     properties: list[ResultProperty] = []
-    #     for property_string in string_properties:
-    #         wbi_property = wbi.property.get(property_string)
-    #         property_object = ResultProperty(
-    #             label=wbi_property.labels.get(language=self.lang).value,
-    #             pid=property_string,
-    #         )
-    #         properties.append(property_object)
-    #     return ", ".join([str(property_) for property_ in properties])
-
-    # def __str__(self):
-    #     return self.__repr__()
-    #
-    # def __repr__(self):
-    #     """Return the result of the validation as a formatted string
-    #     with output exactly describing what caused the validation to fail
-    #
-    #     We lookup the labels by default.
-    #     If no language is set we fall back to English"""
-    #     string = f"Valid: {self.is_valid}"
-    #     if self.is_valid:
-    #         return string
-    #     else:
-    #         from wikibaseintegrator.wbi_config import config as wbi_config  # type: ignore
-    #
-    #         # Update the WBI config with the values from the entityshape config
-    #         # This enables support for any Wikibase
-    #         wbi_config["MEDIAWIKI_API_URL"] = self.mediawiki_api_url
-    #         wbi_config["WIKIBASE_URL"] = self.wikibase_url
-    #         wbi = WikibaseIntegrator()
-    #         if self.properties_with_too_many_statements_found:
-    #             properties_string = self.get_properties_as_a_string_with_labels_and_pid(
-    #                 string_properties=self.properties_with_too_many_statements, wbi=wbi
-    #             )
-    #             string += f"\nProperties with too many statements: {properties_string}"
-    #         if self.properties_without_enough_correct_statements_found:
-    #             properties_string = self.get_properties_as_a_string_with_labels_and_pid(
-    #                 string_properties=self.properties_without_enough_correct_statements,
-    #                 wbi=wbi,
-    #             )
-    #             string += (
-    #                 f"\nProperties without enough correct statements: "
-    #                 f"{properties_string}"
-    #             )
-    #         if self.required_properties_that_are_missing:
-    #             properties_string = self.get_properties_as_a_string_with_labels_and_pid(
-    #                 string_properties=self.required_properties_that_are_missing, wbi=wbi
-    #             )
-    #             string += f"\nRequired properties that are missing: {properties_string}"
-    #         if self.incorrect_statements:
-    #             string += f"\nIncorrect statements: {self.incorrect_statements}"
-    #         return string
-
     def to_dict(self) -> dict[str, Any]:
         """Return a JSON-serializable dict suitable for API responses."""
         return {
-            # "name": self.name,
-            # "general": self.general,
-            # "lang": self.lang,
-            # "wikibase_url": self.wikibase_url,
-            # "mediawiki_api_url": self.mediawiki_api_url,
             "is_valid": self.is_valid,
             "is_empty": self.is_empty,
             # "missing_properties": list(self.missing_properties),
